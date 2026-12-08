@@ -55,9 +55,7 @@ export default function HumasDashboard() {
   const [rkkKe, setRkkKe] = useState<string>(RKK_MEETINGS[0].ke);
   const [rkkHariTanggal, setRkkHariTanggal] = useState<string>(RKK_MEETINGS[0].hariTanggal);
   const [rkkJam, setRkkJam] = useState<string>("18.30 WIB - Selesai");
-  const [rkkAgendas, setRkkAgendas] = useState<string>(
-    "Pembacaan Notulensi\nEvaluasi & Update Progres Tiap Divisi"
-  );
+  const [rkkAgendas, setRkkAgendas] = useState<string>(MEETINGS[0].agendas.join("\n"));
 
   const handleSelectRkk = (id: number) => {
     setSelectedRkkId(id);
@@ -66,6 +64,10 @@ export default function HumasDashboard() {
       setRkkKe(found.ke);
       setRkkHariTanggal(found.hariTanggal);
     }
+    const matchingRku = MEETINGS.find((m) => m.id === id);
+    setRkkAgendas(
+      matchingRku ? matchingRku.agendas.join("\n") : "Evaluasi & Kesiapan Akhir"
+    );
   };
 
   // Sync meeting selection into Undangan/Reminder fields
@@ -416,7 +418,15 @@ export default function HumasDashboard() {
                         </label>
                         <select
                           value={mode}
-                          onChange={(e) => setMode(e.target.value as "online" | "offline")}
+                          onChange={(e) => {
+                            const nextMode = e.target.value as "online" | "offline";
+                            setMode(nextMode);
+                            setTempat(
+                              nextMode === "offline"
+                                ? ""
+                                : "Google Meet (https://meet.google.com/dtx-yabg-dhu)"
+                            );
+                          }}
                           className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none"
                         >
                           <option value="online">Online</option>
@@ -430,6 +440,7 @@ export default function HumasDashboard() {
                         <input
                           type="text"
                           value={tempat}
+                          placeholder={mode === "offline" ? "Contoh: Ruang R.201" : "Link Google Meet"}
                           onChange={(e) => setTempat(e.target.value)}
                           className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none"
                         />
