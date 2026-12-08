@@ -174,6 +174,13 @@ export const HUMAS_TIMELINE: HumasTask[] = [
   { id: "t6", tanggal: "23 – 30 Desember 2026", target: "Melakukan koordinasi dan penyampaian surat sesuai kebutuhan" },
 ];
 
+function formatAgendaLines(agendas: string[]): string {
+  const cleaned = agendas.map((a) => a.trim()).filter(Boolean);
+  const hasDll = cleaned.some((a) => a.toLowerCase() === "dll");
+  const finalAgendas = hasDll ? cleaned : [...cleaned, "Dll"];
+  return finalAgendas.map((a, idx) => `${idx + 1}. ${a}`).join("\n");
+}
+
 export function buildUndanganText(params: {
   rapatKe: string;
   mode: "online" | "offline";
@@ -182,10 +189,7 @@ export function buildUndanganText(params: {
   tempat: string;
   agendas: string[];
 }): string {
-  const agendaLines = params.agendas
-    .filter((a) => a.trim().length > 0)
-    .map((a, idx) => `${idx + 1}. ${a}`)
-    .join("\n");
+  const agendaLines = formatAgendaLines(params.agendas);
 
   return `Assalamu'alaikum warahmatullahi Wabarakatuh
 
@@ -225,10 +229,7 @@ export function buildUndanganRkkText(params: {
   tempat: string;
   agendas: string[];
 }): string {
-  const agendaLines = params.agendas
-    .filter((a) => a.trim().length > 0)
-    .map((a, idx) => `${idx + 1}. ${a}`)
-    .join("\n");
+  const agendaLines = formatAgendaLines(params.agendas);
 
   return `Assalamu'alaikum warahmatullahi Wabarakatuh
 
@@ -268,10 +269,7 @@ export function buildReminderText(params: {
   linkMeet: string;
   agendas: string[];
 }): string {
-  const agendaLines = params.agendas
-    .filter((a) => a.trim().length > 0)
-    .map((a, idx) => `${idx + 1}. ${a}`)
-    .join("\n");
+  const agendaLines = formatAgendaLines(params.agendas);
 
   return `Assalamu'alaikum warahmatullahi wabarakatuh.
 Salam Informatika!
@@ -304,10 +302,7 @@ export function buildReminderRkkText(params: {
   linkMeet: string;
   agendas: string[];
 }): string {
-  const agendaLines = params.agendas
-    .filter((a) => a.trim().length > 0)
-    .map((a, idx) => `${idx + 1}. ${a}`)
-    .join("\n");
+  const agendaLines = formatAgendaLines(params.agendas);
 
   return `Assalamu'alaikum warahmatullahi wabarakatuh.
 Salam Informatika!
