@@ -146,6 +146,25 @@ export const MEETINGS: MeetingItem[] = [
   },
 ];
 
+export interface RkkMeetingItem {
+  id: number;
+  ke: string;
+  tanggal: string;
+  hariTanggal: string;
+}
+
+export const RKK_MEETINGS: RkkMeetingItem[] = [
+  { id: 1, ke: "1", tanggal: "9 Des 2026", hariTanggal: "Rabu, 9 Desember 2026" },
+  { id: 2, ke: "2", tanggal: "13 Des 2026", hariTanggal: "Minggu, 13 Desember 2026" },
+  { id: 3, ke: "3", tanggal: "16 Des 2026", hariTanggal: "Rabu, 16 Desember 2026" },
+  { id: 4, ke: "4", tanggal: "20 Des 2026", hariTanggal: "Minggu, 20 Desember 2026" },
+  { id: 5, ke: "5", tanggal: "22 Des 2026", hariTanggal: "Selasa, 22 Desember 2026" },
+  { id: 6, ke: "6", tanggal: "27 Des 2026", hariTanggal: "Minggu, 27 Desember 2026" },
+  { id: 7, ke: "7", tanggal: "29 Des 2026", hariTanggal: "Selasa, 29 Desember 2026" },
+  { id: 8, ke: "8", tanggal: "3 Jan 2027", hariTanggal: "Minggu, 3 Januari 2027" },
+  { id: 9, ke: "9", tanggal: "6 Jan 2027", hariTanggal: "Rabu, 6 Januari 2027" },
+];
+
 export const HUMAS_TIMELINE: HumasTask[] = [
   { id: "t1", tanggal: "9 Desember 2026", target: "Memulai persiapan dan pengurusan surat" },
   { id: "t2", tanggal: "14 Desember 2026", target: "Melanjutkan pengurusan surat dan koordinasi perizinan" },

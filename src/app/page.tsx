@@ -19,6 +19,7 @@ import {
   IMPORTANT_LINKS,
   MEETING_RULES,
   MEETINGS,
+  RKK_MEETINGS,
   TS_COLOR_CODES,
   buildPelaporanText,
   buildReminderRkkText,
@@ -50,12 +51,22 @@ export default function HumasDashboard() {
   const [customAgendas, setCustomAgendas] = useState<string>(MEETINGS[0].agendas.join("\n"));
 
   // Undangan & Reminder RKK state
-  const [rkkKe, setRkkKe] = useState<string>("1");
-  const [rkkHariTanggal, setRkkHariTanggal] = useState<string>("Selasa, 8 Desember 2026");
+  const [selectedRkkId, setSelectedRkkId] = useState<number>(1);
+  const [rkkKe, setRkkKe] = useState<string>(RKK_MEETINGS[0].ke);
+  const [rkkHariTanggal, setRkkHariTanggal] = useState<string>(RKK_MEETINGS[0].hariTanggal);
   const [rkkJam, setRkkJam] = useState<string>("18.30 WIB - Selesai");
   const [rkkAgendas, setRkkAgendas] = useState<string>(
     "Pembacaan Notulensi\nEvaluasi & Update Progres Tiap Divisi"
   );
+
+  const handleSelectRkk = (id: number) => {
+    setSelectedRkkId(id);
+    const found = RKK_MEETINGS.find((m) => m.id === id);
+    if (found) {
+      setRkkKe(found.ke);
+      setRkkHariTanggal(found.hariTanggal);
+    }
+  };
 
   // Sync meeting selection into Undangan/Reminder fields
   const handleSelectMeeting = (id: number) => {
@@ -314,6 +325,22 @@ export default function HumasDashboard() {
                 <div className="space-y-4">
                   <div className="rounded-lg border border-[#800000]/40 bg-[#800000]/10 px-3 py-2 text-xs text-[#EAEAEA]">
                     Rapat RKK dilaksanakan full online (baca notulensi & update progres koordinator).
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
+                      Pilih Jadwal RKK (Sesuai TS)
+                    </label>
+                    <select
+                      value={selectedRkkId}
+                      onChange={(e) => handleSelectRkk(Number(e.target.value))}
+                      className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none"
+                    >
+                      {RKK_MEETINGS.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          RKK {m.ke} — {m.tanggal}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-3">
                     <div>
