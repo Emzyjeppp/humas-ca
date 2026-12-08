@@ -49,6 +49,14 @@ export default function HumasDashboard() {
   const [tempat, setTempat] = useState<string>("Google Meet (https://meet.google.com/dtx-yabg-dhu)");
   const [customAgendas, setCustomAgendas] = useState<string>(MEETINGS[0].agendas.join("\n"));
 
+  // Undangan & Reminder RKK state
+  const [rkkKe, setRkkKe] = useState<string>("1");
+  const [rkkHariTanggal, setRkkHariTanggal] = useState<string>("Selasa, 8 Desember 2026");
+  const [rkkJam, setRkkJam] = useState<string>("18.30 WIB - Selesai");
+  const [rkkAgendas, setRkkAgendas] = useState<string>(
+    "Pembacaan Notulensi\nEvaluasi & Update Progres Tiap Divisi"
+  );
+
   // Sync meeting selection into Undangan/Reminder fields
   const handleSelectMeeting = (id: number) => {
     setSelectedMeetingId(id);
@@ -105,6 +113,15 @@ export default function HumasDashboard() {
     [customAgendas]
   );
 
+  const rkkAgendaList = useMemo(
+    () =>
+      rkkAgendas
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean),
+    [rkkAgendas]
+  );
+
   const generatedText = useMemo(() => {
     if (templateTab === "undangan") {
       return buildUndanganText({
@@ -118,11 +135,11 @@ export default function HumasDashboard() {
     }
     if (templateTab === "undangan-rkk") {
       return buildUndanganRkkText({
-        rapatKe: String(selectedMeeting.id),
-        hariTanggal,
-        jam,
-        tempat,
-        agendas: agendaList,
+        rapatKe: rkkKe,
+        hariTanggal: rkkHariTanggal,
+        jam: rkkJam,
+        tempat: "Google Meet (https://meet.google.com/dtx-yabg-dhu)",
+        agendas: rkkAgendaList,
       });
     }
     if (templateTab === "reminder") {
@@ -136,15 +153,28 @@ export default function HumasDashboard() {
     }
     if (templateTab === "reminder-rkk") {
       return buildReminderRkkText({
-        rapatKe: String(selectedMeeting.id),
-        hariTanggal,
-        jam,
+        rapatKe: rkkKe,
+        hariTanggal: rkkHariTanggal,
+        jam: rkkJam,
         linkMeet: "https://meet.google.com/dtx-yabg-dhu",
-        agendas: agendaList,
+        agendas: rkkAgendaList,
       });
     }
     return buildPelaporanText(absentMembers);
-  }, [templateTab, selectedMeeting, mode, hariTanggal, jam, tempat, agendaList, absentMembers]);
+  }, [
+    templateTab,
+    selectedMeeting,
+    mode,
+    hariTanggal,
+    jam,
+    tempat,
+    agendaList,
+    rkkKe,
+    rkkHariTanggal,
+    rkkJam,
+    rkkAgendaList,
+    absentMembers,
+  ]);
 
   const handleCopy = async (text: string, key: string) => {
     try {
@@ -280,7 +310,59 @@ export default function HumasDashboard() {
                 ))}
               </div>
 
-              {templateTab !== "pelaporan" ? (
+              {templateTab === "undangan-rkk" || templateTab === "reminder-rkk" ? (
+                <div className="space-y-4">
+                  <div className="rounded-lg border border-[#800000]/40 bg-[#800000]/10 px-3 py-2 text-xs text-[#EAEAEA]">
+                    Rapat RKK dilaksanakan full online (baca notulensi & update progres koordinator).
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
+                        RKK ke-
+                      </label>
+                      <input
+                        type="text"
+                        value={rkkKe}
+                        onChange={(e) => setRkkKe(e.target.value)}
+                        className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
+                        Hari, Tanggal
+                      </label>
+                      <input
+                        type="text"
+                        value={rkkHariTanggal}
+                        onChange={(e) => setRkkHariTanggal(e.target.value)}
+                        className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
+                        Waktu
+                      </label>
+                      <input
+                        type="text"
+                        value={rkkJam}
+                        onChange={(e) => setRkkJam(e.target.value)}
+                        className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
+                      Agenda Pembahasan (1 baris = 1 poin)
+                    </label>
+                    <textarea
+                      rows={5}
+                      value={rkkAgendas}
+                      onChange={(e) => setRkkAgendas(e.target.value)}
+                      className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none"
+                    />
+                  </div>
+                </div>
+              ) : templateTab !== "pelaporan" ? (
                 <div className="space-y-4">
                   <div>
                     <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
