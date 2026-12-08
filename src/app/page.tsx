@@ -21,13 +21,14 @@ import {
   MEETINGS,
   TS_COLOR_CODES,
   buildPelaporanText,
+  buildReminderRkkText,
   buildReminderText,
   buildUndanganRkkText,
   buildUndanganText,
 } from "@/data/humasData";
 
 type MainTab = "templates" | "tasks" | "sop";
-type TemplateTab = "undangan" | "undangan-rkk" | "reminder" | "pelaporan";
+type TemplateTab = "undangan" | "undangan-rkk" | "reminder" | "reminder-rkk" | "pelaporan";
 
 export default function HumasDashboard() {
   const [mainTab, setMainTab] = useState<MainTab>("templates");
@@ -127,6 +128,15 @@ export default function HumasDashboard() {
     if (templateTab === "reminder") {
       return buildReminderText({
         rapatKe: selectedMeeting.ke,
+        hariTanggal,
+        jam,
+        linkMeet: "https://meet.google.com/dtx-yabg-dhu",
+        agendas: agendaList,
+      });
+    }
+    if (templateTab === "reminder-rkk") {
+      return buildReminderRkkText({
+        rapatKe: String(selectedMeeting.id),
         hariTanggal,
         jam,
         linkMeet: "https://meet.google.com/dtx-yabg-dhu",
@@ -250,7 +260,8 @@ export default function HumasDashboard() {
                   [
                     { id: "undangan", label: "Undangan Rapat RKU" },
                     { id: "undangan-rkk", label: "Undangan Rapat RKK" },
-                    { id: "reminder", label: "Reminder H-1 Jam" },
+                    { id: "reminder", label: "Reminder RKU (H-1 Jam)" },
+                    { id: "reminder-rkk", label: "Reminder RKK (H-1 Jam)" },
                     { id: "pelaporan", label: "Pelaporan Rapat" },
                   ] as const
                 ).map((t) => (

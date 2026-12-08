@@ -278,6 +278,42 @@ Ditunggu kehadirannya di ruang rapat ya, teman-teman. Terima kasih.
 Salam Informatika!`;
 }
 
+export function buildReminderRkkText(params: {
+  rapatKe: string;
+  hariTanggal: string;
+  jam: string;
+  linkMeet: string;
+  agendas: string[];
+}): string {
+  const agendaLines = params.agendas
+    .filter((a) => a.trim().length > 0)
+    .map((a, idx) => `${idx + 1}. ${a}`)
+    .join("\n");
+
+  return `Assalamu'alaikum warahmatullahi wabarakatuh.
+Salam Informatika!
+
+Mengingatkan kembali, 1 jam lagi akan dilaksanakan Rapat RKK ${params.rapatKe} secara online untuk seluruh Koor Acara Kuliah Umum 2027.
+
+🗓️ Hari, Tanggal: ${params.hariTanggal}
+⏰ Waktu: ${params.jam}
+📍 Link Google Meet: ${params.linkMeet}
+
+Agenda Pembahasan:
+${agendaLines}
+
+Catatan:
+✅ Wajib memakai Almamater UTDI dan Pin HIMAFORKA (Calon Anggota)
+✅ Wajib memakai baju kebesaran HIMAFORKA (Anggota Inti)
+✅ Harap hadir tepat waktu
+
+Bagi yang belum konfirmasi kehadiran, silakan segera menghubungi:
+📞 +6288222028988 (Atha)
+
+Ditunggu kehadirannya di ruang rapat ya, teman-teman. Terima kasih.
+Salam Informatika!`;
+}
+
 export function buildPelaporanText(members: AbsentMember[]): string {
   if (members.length === 0) {
     return `Salam Informatika.
