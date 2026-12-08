@@ -199,6 +199,49 @@ Salam Informatika!
 +6288222028988`;
 }
 
+export function buildUndanganRkkText(params: {
+  rapatKe: string;
+  hariTanggal: string;
+  jam: string;
+  tempat: string;
+  agendas: string[];
+}): string {
+  const agendaLines = params.agendas
+    .filter((a) => a.trim().length > 0)
+    .map((a, idx) => `${idx + 1}. ${a}`)
+    .join("\n");
+
+  return `Assalamu'alaikum warahmatullahi Wabarakatuh
+
+Salam Informatika!
+ 
+Gimana kabarnya teman-teman?
+Semoga sehat selalu ya, Aamiinn🤲🏻✨
+
+Dengan ini kami mengundang seluruh Koor Acara Kuliah Umum 2027, bahwasanya akan diadakan Rapat RKK ${params.rapatKe} secara online.
+ 
+Yang akan dilaksanakan pada :
+🗓️ ${params.hariTanggal}
+⏰ ${params.jam}
+📍 ${params.tempat}
+
+Pembahasan :
+${agendaLines}
+
+
+NB:
+✅ Wajib memakai Almamater UTDI dan Pin HIMAFORKA (Calon Anggota)
+✅ Wajib memakai baju kebesaran HIMAFORKA (Anggota Inti)
+✅ Wajib tepat waktu
+
+Terimakasih, ditunggu kehadirannya yaa!🫵🏻😁
+
+Salam Informatika!
+
+👇🏻Konfirmasi kehadiran👇🏻
++6288222028988`;
+}
+
 export function buildReminderText(params: {
   rapatKe: string;
   hariTanggal: string;

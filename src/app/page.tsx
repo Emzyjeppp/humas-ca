@@ -22,11 +22,12 @@ import {
   TS_COLOR_CODES,
   buildPelaporanText,
   buildReminderText,
+  buildUndanganRkkText,
   buildUndanganText,
 } from "@/data/humasData";
 
 type MainTab = "templates" | "tasks" | "sop";
-type TemplateTab = "undangan" | "reminder" | "pelaporan";
+type TemplateTab = "undangan" | "undangan-rkk" | "reminder" | "pelaporan";
 
 export default function HumasDashboard() {
   const [mainTab, setMainTab] = useState<MainTab>("templates");
@@ -108,6 +109,15 @@ export default function HumasDashboard() {
       return buildUndanganText({
         rapatKe: selectedMeeting.ke,
         mode,
+        hariTanggal,
+        jam,
+        tempat,
+        agendas: agendaList,
+      });
+    }
+    if (templateTab === "undangan-rkk") {
+      return buildUndanganRkkText({
+        rapatKe: String(selectedMeeting.id),
         hariTanggal,
         jam,
         tempat,
@@ -239,6 +249,7 @@ export default function HumasDashboard() {
                 {(
                   [
                     { id: "undangan", label: "Undangan Rapat RKU" },
+                    { id: "undangan-rkk", label: "Undangan Rapat RKK" },
                     { id: "reminder", label: "Reminder H-1 Jam" },
                     { id: "pelaporan", label: "Pelaporan Rapat" },
                   ] as const
