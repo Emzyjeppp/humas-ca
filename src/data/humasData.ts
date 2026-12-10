@@ -219,7 +219,7 @@ Terimakasih, ditunggu kehadirannya yaa!🫵🏻😁
 Salam Informatika!
 
 👇🏻Konfirmasi kehadiran👇🏻
-+6288222028988`;
++6288222028988 ( Atha )`;
 }
 
 export function buildUndanganRkkText(params: {
@@ -259,7 +259,7 @@ Terimakasih, ditunggu kehadirannya yaa!🫵🏻😁
 Salam Informatika!
 
 👇🏻Konfirmasi kehadiran👇🏻
-+6288222028988`;
++6288222028988 ( Atha )`;
 }
 
 export function buildReminderText(params: {
