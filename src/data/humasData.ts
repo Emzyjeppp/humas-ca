@@ -198,7 +198,7 @@ Salam Informatika!
 Gimana kabarnya teman-teman?
 Semoga sehat selalu ya, Aamiinn🤲🏻✨
 
-Dengan ini kami mengundang seluruh Anggota Inti, dan Pengurus Harian Himaforka, beserta Panitia Acara Kuliah Umum 2026, bahwasanya akan diadakan Rapat RKU ${params.rapatKe} secara ${params.mode}.
+Dengan ini kami mengundang seluruh Anggota Inti, dan Pengurus Harian Himaforka, beserta Panitia Acara Kuliah Umum 2027, bahwasanya akan diadakan Rapat RKU ${params.rapatKe} secara ${params.mode}.
  
 Yang akan dilaksanakan pada :
 🗓️ ${params.hariTanggal}
@@ -274,7 +274,7 @@ export function buildReminderText(params: {
   return `Assalamu'alaikum warahmatullahi wabarakatuh.
 Salam Informatika!
 
-Mengingatkan kembali, 1 jam lagi akan dilaksanakan Rapat RKU ${params.rapatKe} untuk seluruh Anggota Inti, Pengurus Harian HIMAFORKA, dan Panitia Acara Kuliah Umum 2026.
+Mengingatkan kembali, 1 jam lagi akan dilaksanakan Rapat RKU ${params.rapatKe} untuk seluruh Anggota Inti, Pengurus Harian HIMAFORKA, dan Panitia Acara Kuliah Umum 2027.
 
 🗓️ Hari, Tanggal: ${params.hariTanggal}
 ⏰ Waktu: ${params.jam}
