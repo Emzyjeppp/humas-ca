@@ -59,7 +59,9 @@ export default function HumasDashboard() {
   const [rkkJam, setRkkJam] = useState<string>("18.30 WIB - Selesai");
   const [rkkAgendas, setRkkAgendas] = useState<string>(MEETINGS[1].agendas.join("\n"));
 
+  const [presensiJenisRapat, setPresensiJenisRapat] = useState<"RKU" | "RKK" | "">("");
   const [selectedPresensiMeetingId, setSelectedPresensiMeetingId] = useState<number>(2);
+  const [selectedPresensiRkkId, setSelectedPresensiRkkId] = useState<number>(1);
   const [presensiHariTanggal, setPresensiHariTanggal] = useState<string>(MEETINGS[1].hariTanggal);
   const [presensiLink, setPresensiLink] = useState<string>("https://forms.gle/9qhj3453vrUaWcV26");
   const [presensiBatasWaktu, setPresensiBatasWaktu] = useState<string>("21.30 WIB");
@@ -87,9 +89,21 @@ export default function HumasDashboard() {
     }
   };
 
+  const handleSelectPresensiType = (type: "RKU" | "RKK") => {
+    setPresensiJenisRapat(type);
+    const found = type === "RKU" ? MEETINGS[1] : RKK_MEETINGS[0];
+    setPresensiHariTanggal(found.hariTanggal);
+  };
+
   const handleSelectPresensiMeeting = (id: number) => {
     setSelectedPresensiMeetingId(id);
     const found = MEETINGS.find((m) => m.id === id);
+    if (found) setPresensiHariTanggal(found.hariTanggal);
+  };
+
+  const handleSelectPresensiRkk = (id: number) => {
+    setSelectedPresensiRkkId(id);
+    const found = RKK_MEETINGS.find((m) => m.id === id);
     if (found) setPresensiHariTanggal(found.hariTanggal);
   };
 
@@ -187,8 +201,12 @@ export default function HumasDashboard() {
       });
     }
     if (templateTab === "presensi") {
-      const meeting = MEETINGS.find((m) => m.id === selectedPresensiMeetingId) ?? MEETINGS[1];
+      const jenisRapat = presensiJenisRapat || "RKU";
+      const meeting = jenisRapat === "RKU"
+        ? MEETINGS.find((m) => m.id === selectedPresensiMeetingId) ?? MEETINGS[1]
+        : RKK_MEETINGS.find((m) => m.id === selectedPresensiRkkId) ?? RKK_MEETINGS[0];
       return buildPresensiText({
+        jenisRapat,
         rapatKe: meeting.ke,
         hariTanggal: presensiHariTanggal,
         linkPresensi: presensiLink,
@@ -209,7 +227,9 @@ export default function HumasDashboard() {
     rkkJam,
     rkkAgendaList,
     absentMembers,
+    presensiJenisRapat,
     selectedPresensiMeetingId,
+    selectedPresensiRkkId,
     presensiHariTanggal,
     presensiLink,
     presensiBatasWaktu,
@@ -353,14 +373,24 @@ export default function HumasDashboard() {
               {templateTab === "presensi" ? (
                 <div className="space-y-4">
                   <div className="rounded-lg border border-[#800000]/40 bg-[#800000]/10 px-3 py-2 text-xs text-[#EAEAEA]">
-                    Template presensi untuk panitia Kuliah Umum 2027. Pilih pertemuan RKU, lalu sesuaikan tautan dan batas waktunya.
+                    Pilih jenis rapat terlebih dahulu, lalu pilih pertemuan dan tanggal presensinya.
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Pilih Pertemuan RKU</label>
-                    <select value={selectedPresensiMeetingId} onChange={(e) => handleSelectPresensiMeeting(Number(e.target.value))} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none">
-                      {MEETINGS.map((m) => <option key={m.id} value={m.id}>RKU {m.ke} — {m.tanggal}</option>)}
+                    <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Jenis Rapat</label>
+                    <select value={presensiJenisRapat} onChange={(e) => handleSelectPresensiType(e.target.value as "RKU" | "RKK")} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none">
+                      <option value="" disabled>Pilih jenis rapat</option>
+                      <option value="RKU">Rapat Koordinasi Umum (RKU)</option>
+                      <option value="RKK">Rapat Koordinasi Koordinator (RKK)</option>
                     </select>
                   </div>
+                  {presensiJenisRapat && (
+                    <>
+                      <div>
+                        <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Pilih Pertemuan {presensiJenisRapat}</label>
+                        <select value={presensiJenisRapat === "RKU" ? selectedPresensiMeetingId : selectedPresensiRkkId} onChange={(e) => presensiJenisRapat === "RKU" ? handleSelectPresensiMeeting(Number(e.target.value)) : handleSelectPresensiRkk(Number(e.target.value))} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none">
+                          {presensiJenisRapat === "RKU" ? MEETINGS.map((m) => <option key={m.id} value={m.id}>RKU {m.ke} — {m.tanggal}</option>) : RKK_MEETINGS.map((m) => <option key={m.id} value={m.id}>RKK {m.ke} — {m.tanggal}</option>)}
+                        </select>
+                      </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Hari, Tanggal</label>
@@ -371,6 +401,8 @@ export default function HumasDashboard() {
                       <input type="text" value={presensiBatasWaktu} onChange={(e) => setPresensiBatasWaktu(e.target.value)} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none" />
                     </div>
                   </div>
+                    </>
+                  )}
                   <div>
                     <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Link Presensi</label>
                     <input type="url" value={presensiLink} onChange={(e) => setPresensiLink(e.target.value)} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none" />

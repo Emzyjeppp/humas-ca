@@ -329,6 +329,7 @@ Salam Informatika!`;
 }
 
 export function buildPresensiText(params: {
+  jenisRapat: "RKU" | "RKK";
   rapatKe: string;
   hariTanggal: string;
   linkPresensi: string;
@@ -337,7 +338,7 @@ export function buildPresensiText(params: {
   return `Assalamu'alaikum warahmatullahi wabarakatuh.
 Salam Informatika!
 
-Bagi teman-teman Panitia Kuliah Umum 2027 yang mengikuti Rapat RKU ${params.rapatKe} pada ${params.hariTanggal}, silakan mengisi presensi kehadiran melalui tautan berikut:
+Bagi teman-teman Panitia Kuliah Umum 2027 yang mengikuti Rapat ${params.jenisRapat} ${params.rapatKe} pada ${params.hariTanggal}, silakan mengisi presensi kehadiran melalui tautan berikut:
 
 Link Presensi: ${params.linkPresensi}
 
