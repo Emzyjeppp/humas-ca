@@ -354,3 +354,47 @@ ${lines}
 Sekian penyampaian dari Sie Humas, terima kasih.
 Salam Informatika.`;
 }
+
+export interface PanitiaMember {
+  nama: string;
+  divisi: string;
+}
+
+export const PANITIA_LIST: PanitiaMember[] = [
+  { nama: "Ayyriel", divisi: "Steering Committee (SC)" },
+  { nama: "Jepri", divisi: "Steering Committee (SC)" },
+  { nama: "Dzaky", divisi: "Steering Committee (SC)" },
+  { nama: "Andhi Abhusyahid Manangsang", divisi: "Ketua Panitia (Ketupat)" },
+  { nama: "Cintya Nurdaiman Ode", divisi: "Wakil Ketua Panitia (Waketupat)" },
+  { nama: "Diana", divisi: "SC Sekretaris" },
+  { nama: "Isna Qori Fadilah", divisi: "Sekretaris" },
+  { nama: "Maria K. Radar", divisi: "Sekretaris" },
+  { nama: "Neisa", divisi: "SC Bendahara" },
+  { nama: "Juwita Pebriani", divisi: "Bendahara" },
+  { nama: "Rahmad Yudha Novrian", divisi: "Bendahara" },
+  { nama: "Hendrik", divisi: "SC Sie Acara" },
+  { nama: "Nikodemus Nonius Alvares Bima Kusuma", divisi: "Sie Acara" },
+  { nama: "Ifdal Richardo", divisi: "Sie Acara" },
+  { nama: "Jacksun Muhammad Rizky", divisi: "Sie Acara" },
+  { nama: "Safina Nur Aini", divisi: "Sie Acara" },
+  { nama: "Ismi", divisi: "SC Sie PDD" },
+  { nama: "Ismu Dafit Pratama", divisi: "Sie PDD" },
+  { nama: "Gunawan Eikel Landu Marada", divisi: "Sie PDD" },
+  { nama: "Frederico Jaya", divisi: "Sie PDD" },
+  { nama: "Cia", divisi: "SC Sie Konsumsi" },
+  { nama: "Krisna Aji Fabian", divisi: "Sie Konsumsi" },
+  { nama: "Wimala Najwa Mangayudarma", divisi: "Sie Konsumsi" },
+  { nama: "Laila Suryaningsih", divisi: "Sie Konsumsi" },
+  { nama: "Miftahul", divisi: "SC Sie Perkab" },
+  { nama: "Muh Rehan", divisi: "Sie Perkab" },
+  { nama: "Salwan Afandi Manik", divisi: "Sie Perkab" },
+  { nama: "Febriyan Surya Ahnan Muzaki", divisi: "Sie Perkab" },
+  { nama: "M. Rifki Irawan", divisi: "Sie Perkab" },
+  { nama: "Athallah Wafi Rafid Faadhilah", divisi: "Sie Humas" },
+  { nama: "Muhamad Saleh Fikri Firmansyah Kabes", divisi: "Sie Humas" },
+  { nama: "Iwan Handoko", divisi: "Sie Usdan" },
+  { nama: "Aqilatu Dhia", divisi: "Sie Usdan" },
+  { nama: "Syahifa Nur Nugraheni", divisi: "Sie Usdan" },
+  { nama: "Tara Wikan Satiti Putri", divisi: "Sie Usdan" },
+  { nama: "Sesillia", divisi: "Sie Usdan" },
+];

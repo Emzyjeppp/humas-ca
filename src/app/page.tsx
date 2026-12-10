@@ -19,6 +19,7 @@ import {
   IMPORTANT_LINKS,
   MEETING_RULES,
   MEETINGS,
+  PANITIA_LIST,
   RKK_MEETINGS,
   TS_COLOR_CODES,
   buildPelaporanText,
@@ -520,15 +521,27 @@ export default function HumasDashboard() {
                         </button>
                       </div>
                       <div className="grid gap-2 sm:grid-cols-2">
-                        <input
-                          type="text"
-                          placeholder="Nama Lengkap"
+                        <select
                           value={member.nama}
-                          onChange={(e) =>
-                            updateAbsentMember(member.id, { nama: e.target.value })
-                          }
+                          onChange={(e) => {
+                            const selectedNama = e.target.value;
+                            const found = PANITIA_LIST.find(
+                              (p) => p.nama === selectedNama
+                            );
+                            updateAbsentMember(member.id, {
+                              nama: selectedNama,
+                              divisi: found ? found.divisi : member.divisi,
+                            });
+                          }}
                           className="rounded-md border border-[#222222] bg-[#111111] px-2.5 py-1.5 text-xs text-white focus:border-[#800000] focus:outline-none"
-                        />
+                        >
+                          <option value="">Pilih Nama Lengkap...</option>
+                          {PANITIA_LIST.map((p) => (
+                            <option key={p.nama} value={p.nama}>
+                              {p.nama}
+                            </option>
+                          ))}
+                        </select>
                         <input
                           type="text"
                           placeholder="Divisi (misal: Sie Acara)"
