@@ -328,6 +328,28 @@ Ditunggu kehadirannya di ruang rapat ya, teman-teman. Terima kasih.
 Salam Informatika!`;
 }
 
+export function buildPresensiText(params: {
+  rapatKe: string;
+  hariTanggal: string;
+  linkPresensi: string;
+  batasWaktu: string;
+}): string {
+  return `Assalamu'alaikum warahmatullahi wabarakatuh.
+Salam Informatika!
+
+Bagi teman-teman Panitia Kuliah Umum 2027 yang mengikuti Rapat RKU ${params.rapatKe} pada ${params.hariTanggal}, silakan mengisi presensi kehadiran melalui tautan berikut:
+
+Link Presensi: ${params.linkPresensi}
+
+Ketentuan pengisian:
+1. Mengisi Nama Lengkap dan NIM dengan benar.
+2. Batas waktu pengisian hingga pukul ${params.batasWaktu}.
+
+Bagi yang berhalangan hadir dengan izin, tetap wajib mengisi form dan melampirkan bukti izin.
+
+Terima kasih atas perhatiannya.
+Salam Informatika!`;
+}
 export function buildPelaporanText(members: AbsentMember[]): string {
   if (members.length === 0) {
     return `Salam Informatika.

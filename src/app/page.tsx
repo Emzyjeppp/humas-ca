@@ -23,6 +23,7 @@ import {
   RKK_MEETINGS,
   TS_COLOR_CODES,
   buildPelaporanText,
+  buildPresensiText,
   buildReminderRkkText,
   buildReminderText,
   buildUndanganRkkText,
@@ -30,7 +31,7 @@ import {
 } from "@/data/humasData";
 
 type MainTab = "templates" | "tasks" | "sop";
-type TemplateTab = "undangan" | "undangan-rkk" | "reminder" | "reminder-rkk" | "pelaporan";
+type TemplateTab = "undangan" | "undangan-rkk" | "reminder" | "reminder-rkk" | "presensi" | "pelaporan";
 
 export default function HumasDashboard() {
   const [mainTab, setMainTab] = useState<MainTab>("templates");
@@ -58,6 +59,11 @@ export default function HumasDashboard() {
   const [rkkJam, setRkkJam] = useState<string>("18.30 WIB - Selesai");
   const [rkkAgendas, setRkkAgendas] = useState<string>(MEETINGS[1].agendas.join("\n"));
 
+  const [selectedPresensiMeetingId, setSelectedPresensiMeetingId] = useState<number>(2);
+  const [presensiHariTanggal, setPresensiHariTanggal] = useState<string>(MEETINGS[1].hariTanggal);
+  const [presensiLink, setPresensiLink] = useState<string>("https://forms.gle/9qhj3453vrUaWcV26");
+  const [presensiBatasWaktu, setPresensiBatasWaktu] = useState<string>("21.30 WIB");
+
   const handleSelectRkk = (id: number) => {
     setSelectedRkkId(id);
     const found = RKK_MEETINGS.find((m) => m.id === id);
@@ -79,6 +85,12 @@ export default function HumasDashboard() {
       setHariTanggal(found.hariTanggal);
       setCustomAgendas(found.agendas.join("\n"));
     }
+  };
+
+  const handleSelectPresensiMeeting = (id: number) => {
+    setSelectedPresensiMeetingId(id);
+    const found = MEETINGS.find((m) => m.id === id);
+    if (found) setPresensiHariTanggal(found.hariTanggal);
   };
 
   // Pelaporan state
@@ -174,6 +186,15 @@ export default function HumasDashboard() {
         agendas: rkkAgendaList,
       });
     }
+    if (templateTab === "presensi") {
+      const meeting = MEETINGS.find((m) => m.id === selectedPresensiMeetingId) ?? MEETINGS[1];
+      return buildPresensiText({
+        rapatKe: meeting.ke,
+        hariTanggal: presensiHariTanggal,
+        linkPresensi: presensiLink,
+        batasWaktu: presensiBatasWaktu,
+      });
+    }
     return buildPelaporanText(absentMembers);
   }, [
     templateTab,
@@ -188,6 +209,10 @@ export default function HumasDashboard() {
     rkkJam,
     rkkAgendaList,
     absentMembers,
+    selectedPresensiMeetingId,
+    presensiHariTanggal,
+    presensiLink,
+    presensiBatasWaktu,
   ]);
 
   const handleCopy = async (text: string, key: string) => {
@@ -306,6 +331,7 @@ export default function HumasDashboard() {
                     { id: "undangan-rkk", label: "Undangan Rapat RKK" },
                     { id: "reminder", label: "Reminder RKU (H-1 Jam)" },
                     { id: "reminder-rkk", label: "Reminder RKK (H-1 Jam)" },
+                    { id: "presensi", label: "Presensi RKU" },
                     { id: "pelaporan", label: "Pelaporan Rapat" },
                   ] as const
                 ).map((t) => (
@@ -324,7 +350,33 @@ export default function HumasDashboard() {
                 ))}
               </div>
 
-              {templateTab === "undangan-rkk" || templateTab === "reminder-rkk" ? (
+              {templateTab === "presensi" ? (
+                <div className="space-y-4">
+                  <div className="rounded-lg border border-[#800000]/40 bg-[#800000]/10 px-3 py-2 text-xs text-[#EAEAEA]">
+                    Template presensi untuk panitia Kuliah Umum 2027. Pilih pertemuan RKU, lalu sesuaikan tautan dan batas waktunya.
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Pilih Pertemuan RKU</label>
+                    <select value={selectedPresensiMeetingId} onChange={(e) => handleSelectPresensiMeeting(Number(e.target.value))} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none">
+                      {MEETINGS.map((m) => <option key={m.id} value={m.id}>RKU {m.ke} — {m.tanggal}</option>)}
+                    </select>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Hari, Tanggal</label>
+                      <input type="text" value={presensiHariTanggal} onChange={(e) => setPresensiHariTanggal(e.target.value)} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none" />
+                    </div>
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Batas Waktu Pengisian</label>
+                      <input type="text" value={presensiBatasWaktu} onChange={(e) => setPresensiBatasWaktu(e.target.value)} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">Link Presensi</label>
+                    <input type="url" value={presensiLink} onChange={(e) => setPresensiLink(e.target.value)} className="w-full rounded-lg border border-[#222222] bg-[#080808] px-3 py-2 text-sm text-[#FFFFFF] focus:border-[#800000] focus:outline-none" />
+                  </div>
+                </div>
+              ) : templateTab === "undangan-rkk" || templateTab === "reminder-rkk" ? (
                 <div className="space-y-4">
                   <div className="rounded-lg border border-[#800000]/40 bg-[#800000]/10 px-3 py-2 text-xs text-[#EAEAEA]">
                     Rapat RKK dilaksanakan full online (baca notulensi & update progres koordinator).
