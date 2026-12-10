@@ -16,6 +16,7 @@ export interface AbsentMember {
   id: string;
   nama: string;
   divisi: string;
+  peran: "Penanggung Jawab" | "Koordinator" | "Anggota";
   status: "Izin terlambat" | "Berhalangan hadir";
   alasan: string;
 }
@@ -364,7 +365,7 @@ Salam Informatika.`;
   const lines = members
     .map(
       (m, idx) =>
-        `${idx + 1}. Kak ${m.nama || "[Nama Lengkap]"} (${m.divisi || "[Divisi]"}) – ${m.status} karena ${m.alasan || "[Alasan]"}`
+        `${idx + 1}. ${m.peran === "Penanggung Jawab" ? "Kak " : ""}${m.nama || "[Nama Lengkap]"} (${m.divisi || "[Divisi]"}) – ${m.status} karena ${m.alasan || "[Alasan]"}`
     )
     .join("\n");
 

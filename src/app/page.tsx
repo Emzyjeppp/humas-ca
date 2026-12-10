@@ -113,6 +113,7 @@ export default function HumasDashboard() {
       id: "m1",
       nama: "",
       divisi: "",
+      peran: "Penanggung Jawab",
       status: "Izin terlambat",
       alasan: "",
     },
@@ -264,6 +265,7 @@ export default function HumasDashboard() {
         id: `m-${Date.now()}`,
         nama: "",
         divisi: "",
+        peran: "Penanggung Jawab",
         status: "Izin terlambat",
         alasan: "",
       },
@@ -637,6 +639,19 @@ export default function HumasDashboard() {
                         />
                       </div>
                       <div className="grid gap-2 sm:grid-cols-2">
+                        <select
+                          value={member.peran}
+                          onChange={(e) =>
+                            updateAbsentMember(member.id, {
+                              peran: e.target.value as AbsentMember["peran"],
+                            })
+                          }
+                          className="rounded-md border border-[#222222] bg-[#111111] px-2.5 py-1.5 text-xs text-white focus:border-[#800000] focus:outline-none"
+                        >
+                          <option value="Penanggung Jawab">Penanggung Jawab (pakai Kak)</option>
+                          <option value="Koordinator">Koordinator (tanpa Kak)</option>
+                          <option value="Anggota">Anggota (tanpa Kak)</option>
+                        </select>
                         <select
                           value={member.status}
                           onChange={(e) =>
