@@ -57,7 +57,7 @@ export default function HumasDashboard() {
   const [rkkKe, setRkkKe] = useState<string>(RKK_MEETINGS[0].ke);
   const [rkkHariTanggal, setRkkHariTanggal] = useState<string>(RKK_MEETINGS[0].hariTanggal);
   const [rkkJam, setRkkJam] = useState<string>("18.30 WIB - Selesai");
-  const [rkkAgendas, setRkkAgendas] = useState<string>(MEETINGS[1].agendas.join("\n"));
+  const [rkkAgendas, setRkkAgendas] = useState<string>(RKK_MEETINGS[0].agendas.join("\n"));
 
   const [presensiJenisRapat, setPresensiJenisRapat] = useState<"RKU" | "RKK" | "">("");
   const [selectedPresensiMeetingId, setSelectedPresensiMeetingId] = useState<number>(2);
@@ -73,10 +73,7 @@ export default function HumasDashboard() {
       setRkkKe(found.ke);
       setRkkHariTanggal(found.hariTanggal);
     }
-    const nextRku = MEETINGS.find((m) => m.id === id + 1);
-    setRkkAgendas(
-      nextRku ? nextRku.agendas.join("\n") : "Evaluasi & Kesiapan Akhir"
-    );
+    setRkkAgendas(found ? found.agendas.join("\n") : "Evaluasi progres seluruh koordinator");
   };
 
   // Sync meeting selection into Undangan/Reminder fields
