@@ -14,7 +14,8 @@ const parseCsv = (text: string) => {
   row.push(cell.trim()); if (row.some(Boolean)) rows.push(row); return rows;
 };
 const norm = (s: string) => s.toLocaleLowerCase("id-ID").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-const rawDateKey = (stamp: string) => { const m = stamp.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` : stamp.slice(0,10); };
+// Excel's localized display for the downloaded responder file is M/D/YYYY (for example 12/17/2026).
+const rawDateKey = (stamp: string) => { const m = stamp.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(!m)return stamp.slice(0,10); const first=Number(m[1]),second=Number(m[2]); const month=first>12?second:first; const day=first>12?first:second; return `${m[3]}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`; };
 const monthNumber: Record<string,string> = {januari:"01",februari:"02",maret:"03",april:"04",mei:"05",juni:"06",juli:"07",agustus:"08",september:"09",oktober:"10",november:"11",desember:"12"};
 const meetingDates = MEETINGS.map(meeting => { const m=meeting.hariTanggal.match(/,\s*\d{1,2}\s+([A-Za-z]+)\s+(\d{4})/); const d=meeting.hariTanggal.match(/,\s*(\d{1,2})\s+/); return {id:meeting.id,key:m&&d?`${m[2]}-${monthNumber[m[1].toLowerCase()]||"01"}-${d[1].padStart(2,"0")}`:""}; }).filter(x=>x.key);
 const dateKey = (stamp: string) => { const raw=rawDateKey(stamp); return meetingDates.filter(m=>m.key<=raw).sort((a,b)=>b.key.localeCompare(a.key))[0]?.key || raw; };
